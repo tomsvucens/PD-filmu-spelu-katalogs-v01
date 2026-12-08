@@ -8,7 +8,7 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 
 ## Plānotie uzlabojumi
 - Uzspiežot uz filmas / datorspēles nosaukuma, atveras lodziņš, kur parādīts filmas / datorspēles plakāts vai logotips, aprakstīts autors, izlaišanas gads, tavs komentārs, novērtējums u.tml.
-- Vispārējs programmatūras izskata uzlabojums.
+- GUI uzlabojums.
 - Funkcija, kas sakārto sarakstu pēc nosaukuma (A-Z), ieraksta veikšanas datuma, izlaišanas datuma. 
 
 ## Kā palaist?

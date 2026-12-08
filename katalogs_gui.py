@@ -39,8 +39,23 @@ def pievienot_ierakstu():
     atjaunot_sarakstu()
 
 logs = tk.Tk()
-logs.title("Filmu un spēļu katalogs v0.1")
-logs.geometry("450x500")
+logs.title("Filmu un spēļu katalogs v0.2")
+logs.geometry("800x800")
+logs.configure(bg="#f0f4f8") # Fona krāsa HEX formātā
+logs.resizable(False, False)   # Neļauj mainīt loga izmēru
+
+virsraksts = tk.Label(
+    logs,
+    text="Filmu un spēļu katalogs v0.2",
+    font=("Arial", 15, "bold"),
+    bg="#2b579a",
+    fg="white",
+    pady=10
+)
+virsraksts.pack(fill=tk.X) # fill=tk.X izstiepj pa visu loga platumu
+
+formas_ramis = tk.Frame(logs, bg="#f0f4f8")
+formas_ramis.pack(pady=12)
 
 tk.Label(logs, text="Mans katalogs").pack()
 
@@ -61,8 +76,9 @@ ievade_zanrs = tk.Entry(logs)
 ievade_zanrs.pack()
 
 tk.Label(logs, text="Vērtējums (0-10):").pack()
-ievade_vertejums = tk.Entry(logs)
-ievade_vertejums.pack()
+ievade_vertejums = tk.Entry(
+    logs
+).pack()
 
 tk.Label(logs, text="Statuss (Pabeigts/Plānots):").pack()
 ievade_statuss = tk.Entry(logs)

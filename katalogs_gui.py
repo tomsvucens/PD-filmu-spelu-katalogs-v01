@@ -41,46 +41,46 @@ def pievienot_ierakstu():
 logs = tk.Tk()
 logs.title("Filmu un spēļu katalogs v0.2")
 logs.geometry("800x800")
-logs.configure(bg="#f0f4f8") # Fona krāsa HEX formātā
+logs.configure(bg="#dbffd3") # Fona krāsa HEX formātā
 logs.resizable(False, False)   # Neļauj mainīt loga izmēru
 
 virsraksts = tk.Label(
     logs,
     text="Filmu un spēļu katalogs v0.2",
     font=("Arial", 15, "bold"),
-    bg="#2b579a",
-    fg="white",
+    bg="#367096",
+    fg="#8fdbc5",
     pady=10
 )
 virsraksts.pack(fill=tk.X) # fill=tk.X izstiepj pa visu loga platumu
 
-formas_ramis = tk.Frame(logs, bg="#f0f4f8")
+formas_ramis = tk.Frame(logs)
 formas_ramis.pack(pady=12)
 
-tk.Label(logs, text="Mans katalogs").pack()
+tk.Label(logs, text="Mans katalogs", bg="#dbffd3").pack()
 
 saraksta_logs = tk.Listbox(logs, width=55, height=10)
 saraksta_logs.pack(pady=5)
 
-tk.Label(logs, text="Nosaukums:").pack()
+tk.Label(logs, text="Nosaukums:", bg="#dbffd3").pack()
 ievade_nosaukums = tk.Entry(logs)
 ievade_nosaukums.pack()
 
-tk.Label(logs, text="Tips (Filma/Spēle):").pack()
+tk.Label(logs, text="Tips (Filma/Spēle):", bg="#dbffd3").pack()
 tips_var = tk.StringVar(value="Filma")   # Noklusējuma vērtība
 izvelne = tk.OptionMenu(logs, tips_var, "Filma", "Spēle") # Izveido izvēles menu, kurā var izvēlēties no vērtīobām "Filma" vai "Spēle"
 izvelne.pack()
 
-tk.Label(logs, text="Žanrs:").pack()
+tk.Label(logs, text="Žanrs:", bg="#dbffd3").pack()
 ievade_zanrs = tk.Entry(logs)
 ievade_zanrs.pack()
 
-tk.Label(logs, text="Vērtējums (0-10):").pack()
+tk.Label(logs, text="Vērtējums (0-10):", bg="#dbffd3").pack()
 ievade_vertejums = tk.Entry(
     logs
 ).pack()
 
-tk.Label(logs, text="Statuss (Pabeigts/Plānots):").pack()
+tk.Label(logs, text="Statuss (Pabeigts/Plānots):", bg="#dbffd3").pack()
 ievade_statuss = tk.Entry(logs)
 ievade_statuss.pack()
 

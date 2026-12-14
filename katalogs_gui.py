@@ -45,10 +45,9 @@ def pievienot_ierakstu(ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejum
 def filma_parada(selected_option):
     print(selected_option)
 
-
 root = tk.Tk()
 root.title("Filmu un spēļu katalogs v0.3")
-root.geometry("500x450")
+root.geometry("500x500")
 root.configure(bg="#6075a4") # Fona krāsa HEX formātā
 root.resizable(False, False)   # Neļauj mainīt loga izmēru
 
@@ -58,7 +57,7 @@ virsraksts = tk.Label(
     font=("Arial", 15, "bold"),
     bg="#051f5c",
     fg="white",
-    pady=8
+    pady=10
 )
 virsraksts.pack(fill=tk.X) # fill=tk.X izstiepj pa visu loga platumu
 
@@ -76,7 +75,7 @@ def create_window():
         font=("Arial", 15, "bold"),
         bg="#051f5c",
         fg="white",
-        pady=8
+        pady=10
     )
     virsraksts.pack(fill=tk.X)
 
@@ -89,7 +88,7 @@ def create_window():
 
     tk.Label(ievades_ramis, text="Tips (Filma/Spēle):", bg="#6075a4", font=("Arial", 12)).grid(row=1, column=0, sticky="w", padx=8, pady=10)
     tips_var = ctk.StringVar(value="Filma")   # Noklusējuma vērtība
-    ctk.CTkOptionMenu(
+    tips_var = ctk.CTkOptionMenu(
         ievades_ramis, 
         variable = tips_var, 
         values = ["Filma", "Spēle"],
@@ -115,7 +114,7 @@ def create_window():
 
     tk.Label(ievades_ramis, text="Statuss (Pabeigts/Plānots):", bg="#6075a4", font=("Arial", 12)).grid(row=4, column=0, sticky="w", padx=8, pady=10)
     ievade_statuss = ctk.StringVar(value="Pabeigts")   # Noklusējuma vērtība
-    ctk.CTkOptionMenu(
+    ievade_statuss = ctk.CTkOptionMenu(
         ievades_ramis, 
         variable = ievade_statuss, 
         values = ["Pabeigts", "Plānots"],
@@ -148,15 +147,35 @@ def create_window():
         width = 170
     ).pack(pady=15)
 
+ramis = tk.Frame(root, bg="#6075a4")
+ramis.pack(pady=10)
 
-tk.Label(root, text="Mans katalogs", bg="#6075a4", pady=10).pack()
+ctk.CTkLabel(ramis, text="Mans katalogs", font=("Arial", 16, "bold"), text_color="white", pady=5).grid(row=0, column=0, pady=5, padx=15)
+
+
+tk.Label(ramis, text="Sakārtot pēc:", bg="#6075a4", font=("Arial", 12)).grid(row=0, column=1, sticky="w", padx=8, pady=10)
+tips_var = ctk.StringVar(value="Vērtējuma")
+tips_var = ctk.CTkOptionMenu(
+    ramis,
+    values = ["Vērtējuma", "Alfabēta"],
+    fg_color = "#013374",
+    dropdown_hover_color = "#013374",
+    button_hover_color = "#12407d",
+    button_color="#051f5c",
+    dropdown_fg_color = "#12407d",
+    corner_radius = 8,
+    text_color = "white",
+    dropdown_text_color = "white",
+    font = ("Arial", 13, "bold"),
+    dropdown_font = ("Arial", 12),
+).grid(row=0, column=2, sticky="w", padx=8, pady=10)
 
 saraksta_logs = CTkListbox(
     root,
     fg_color="#051f5c",
     hover_color="#12407d",
     border_color="#bababa",
-    highlight_color="#83ACC7",
+    highlight_color="#6075a4",
     border_width=2,
     text_color="white",
     font=("Arial", 14, "bold"),
@@ -165,11 +184,8 @@ saraksta_logs = CTkListbox(
 )
 saraksta_logs.pack(fill="both", expand="True", pady=5, padx=10)
 
-pogu_ramis = tk.Frame(root, bg="#6075a4")
-pogu_ramis.pack(pady=10)
-
 ctk.CTkButton(
-    pogu_ramis,
+    root,
     text="Izveidot ierakstu",
     fg_color="#051f5c",
     hover_color="#12407d",
@@ -182,7 +198,7 @@ ctk.CTkButton(
     height = 45,
     width = 170,
     command=create_window
-).grid(row=0, column=0, padx=6, pady=15)
+).pack(pady=15)
 
 atjaunot_sarakstu()
 root.mainloop()

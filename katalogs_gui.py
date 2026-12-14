@@ -83,7 +83,7 @@ def create_window():
 
     tk.Label(window, text="Tips (Filma/Spēle):", bg="#dbffd3").pack()
     tips_var = tk.StringVar(value="Filma")   # Noklusējuma vērtība
-    izvelne = tk.OptionMenu(window, tips_var, "Filma", "Spēle") # Izveido izvēles menu, kurā var izvēlēties no vērtīobām "Filma" vai "Spēle"
+    izvelne = ctk.CTkOptionMenu(window, variable=tips_var, values=["Filma", "Spēle"]) # Izveido izvēles menu, kurā var izvēlēties no vērtīobām "Filma" vai "Spēle"
     izvelne.pack()
 
     tk.Label(window, text="Žanrs:", bg="#dbffd3").pack()
@@ -99,7 +99,7 @@ def create_window():
     ievade_statuss.pack()
 
     pievienot = partial(pievienot_ierakstu, ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejums, ievade_statuss)
-    tk.Button(window, text="Pievienot", command=pievienot and destroy_window).pack(pady=10)
+    ctk.CTkButton(window, text="Pievienot", command=pievienot and destroy_window).pack(pady=10)
 
 
 tk.Label(root, text="Mans katalogs", bg="#dbffd3", pady=10).pack()
@@ -110,11 +110,11 @@ saraksta_logs.pack(pady=5)
 pogu_ramis = tk.Frame(root, bg="#dbffd3")
 pogu_ramis.pack(pady=10)
 
-tk.Button(
+ctk.CTkButton(
     pogu_ramis,
     text="Izveidot ierakstu",
-    bg="#367096",
-    fg="white",
+    fg_color="#367096",
+    text_color="white",
     font=("Arial", 10, "bold"),
     width=16,
     command=create_window

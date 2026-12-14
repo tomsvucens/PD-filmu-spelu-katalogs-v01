@@ -149,8 +149,19 @@ def create_window():
 
 tk.Label(root, text="Mans katalogs", bg="#dbffd3", pady=10).pack()
 
-saraksta_logs = CTkListbox(root, command=filma_parada)
-saraksta_logs.pack(fill="both", expand="True", pady=5, padx=20)
+saraksta_logs = CTkListbox(
+    root,
+    fg_color="#367096",
+    hover_color="#154869",
+    border_color="#6496B8",
+    highlight_color="#83ACC7",
+    border_width=3,
+    text_color="white",
+    font=("Arial", 14, "bold"),
+    command=filma_parada,
+    corner_radius=10,
+)
+saraksta_logs.pack(fill="both", expand="True", pady=5, padx=10)
 
 pogu_ramis = tk.Frame(root, bg="#dbffd3")
 pogu_ramis.pack(pady=10)

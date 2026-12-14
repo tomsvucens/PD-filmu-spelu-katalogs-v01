@@ -1,6 +1,7 @@
 # Filmu un spēļu kataroot v0.2 (B variants - Tkinter)
 import tkinter as tk
 from tkinter import messagebox
+import customtkinter as ctk
 import functools
 from functools import partial # Bibliotēka, lai no vienas pogas dotu funkcijai vairākus argumentus
 

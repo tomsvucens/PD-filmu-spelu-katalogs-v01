@@ -18,4 +18,4 @@ TODO: pievieno īsu lietotāja ceļvedi.
 TODO: norādi, kam izmantoji MI rīkus projekta gaitā.
 
 ## Licence
-Nav norādīta.
+Apache License 2.0. Jo tā dod iespēju citiem interesentiem izmantot kodu, atsaucoties uz orģinālu un aprakstot izmaniņas.

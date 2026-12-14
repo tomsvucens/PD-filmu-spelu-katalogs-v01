@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import messagebox
 import customtkinter as ctk
+from CTkListbox import *
 import functools
 from functools import partial # Bibliotēka, lai no vienas pogas dotu funkcijai vairākus argumentus
 
@@ -41,7 +42,8 @@ def pievienot_ierakstu(ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejum
     ievade_statuss.delete(0, tk.END)
     atjaunot_sarakstu()
 
-
+def filma_parada(selected_option):
+    print(selected_option)
 
 
 root = tk.Tk()
@@ -63,8 +65,9 @@ virsraksts.pack(fill=tk.X) # fill=tk.X izstiepj pa visu loga platumu
 def create_window():
     def destroy_window():
         window.destroy()
+
     window = tk.Toplevel(root)
-    window.geometry("350x420")
+    window.geometry("500x400")
     window.configure(bg="#dbffd3") # Fona krāsa HEX formātā
     window.resizable(False, False)
     virsraksts = tk.Label(
@@ -80,11 +83,11 @@ def create_window():
     ievades_ramis = tk.Frame(window, bg="#dbffd3")
     ievades_ramis.pack(pady = 10)
 
-    tk.Label(ievades_ramis, text="Nosaukums:", bg="#dbffd3").grid(row=0, column=0, sticky="w", padx=8, pady=4)
-    ievade_nosaukums = tk.Entry(ievades_ramis)
-    ievade_nosaukums.grid(row=0, column=1, sticky="w", padx=8, pady=4)
+    tk.Label(ievades_ramis, text="Nosaukums:", bg="#dbffd3", font=("Arial", 12)).grid(row=0, column=0, sticky="w", padx=8, pady=10)
+    ievade_nosaukums = ctk.CTkEntry(ievades_ramis)
+    ievade_nosaukums.grid(row=0, column=2, sticky="w", padx=8, pady=10)
 
-    tk.Label(ievades_ramis, text="Tips (Filma/Spēle):", bg="#dbffd3").grid(row=1, column=0, sticky="w", padx=8, pady=4)
+    tk.Label(ievades_ramis, text="Tips (Filma/Spēle):", bg="#dbffd3", font=("Arial", 12)).grid(row=1, column=0, sticky="w", padx=8, pady=10)
     tips_var = ctk.StringVar(value="Filma")   # Noklusējuma vērtība
     ctk.CTkOptionMenu(
         ievades_ramis, 
@@ -99,19 +102,32 @@ def create_window():
         dropdown_text_color = "white",
         font = ("Arial", 13, "bold"),
         dropdown_font = ("Arial", 11),
-    ).grid(row=1, column=1, sticky="w", padx=8, pady=4)
+    ).grid(row=1, column=2, sticky="w", padx=8, pady=10)
 
-    tk.Label(ievades_ramis, text="Žanrs:", bg="#dbffd3").grid(row=2, column=0, sticky="w", padx=8, pady=4)
-    ievade_zanrs = tk.Entry(ievades_ramis)
-    ievade_zanrs.grid(row=2, column=1, sticky="w", padx=8, pady=4)
+    tk.Label(ievades_ramis, text="Žanrs:", bg="#dbffd3", font=("Arial", 12)).grid(row=2, column=0, sticky="w", padx=8, pady=10)
+    ievade_zanrs = ctk.CTkEntry(ievades_ramis)
+    ievade_zanrs.grid(row=2, column=2, sticky="w", padx=8, pady=10)
 
-    tk.Label(ievades_ramis, text="Vērtējums (0-10):", bg="#dbffd3").grid(row=3, column=0, sticky="w", padx=8, pady=4)
-    ievade_vertejums = tk.Entry(ievades_ramis)
-    ievade_vertejums.grid(row=3, column=1, sticky="w", padx=8, pady=4)
+    tk.Label(ievades_ramis, text="Vērtējums (0-10):", bg="#dbffd3", font=("Arial", 12)).grid(row=3, column=0, sticky="w", padx=8, pady=10)
+    ievade_vertejums = ctk.CTkEntry(ievades_ramis)
+    ievade_vertejums.grid(row=3, column=2, sticky="w", padx=8, pady=10)
 
-    tk.Label(ievades_ramis, text="Statuss (Pabeigts/Plānots):", bg="#dbffd3").grid(row=4, column=0, sticky="w", padx=8, pady=4)
-    ievade_statuss = tk.Entry(ievades_ramis)
-    ievade_statuss.grid(row=4, column=1, sticky="w", padx=8, pady=4)
+    tk.Label(ievades_ramis, text="Statuss (Pabeigts/Plānots):", bg="#dbffd3", font=("Arial", 12)).grid(row=4, column=0, sticky="w", padx=8, pady=10)
+    ievade_statuss = ctk.StringVar(value="Pabeigts")   # Noklusējuma vērtība
+    ctk.CTkOptionMenu(
+        ievades_ramis, 
+        variable = ievade_statuss, 
+        values = ["Pabeigts", "Plānots"],
+        fg_color = "#367096",
+        button_hover_color = "#154869",
+        dropdown_fg_color = "#4580A7",
+        dropdown_hover_color = "#367096",
+        corner_radius = 10,
+        text_color = "white",
+        dropdown_text_color = "white",
+        font = ("Arial", 13, "bold"),
+        dropdown_font = ("Arial", 11),
+    ).grid(row=4, column=2, sticky="w", padx=8, pady=10)
 
     pievienot = partial(pievienot_ierakstu, ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejums, ievade_statuss)
     ctk.CTkButton(
@@ -128,13 +144,13 @@ def create_window():
         font = ("Arial", 14, "bold"),
         height = 35,
         width = 150
-    ).pack()
+    ).pack(pady=10)
 
 
 tk.Label(root, text="Mans katalogs", bg="#dbffd3", pady=10).pack()
 
-saraksta_logs = tk.Listbox(root, width=50, height=9)
-saraksta_logs.pack(pady=5)
+saraksta_logs = CTkListbox(root, command=filma_parada)
+saraksta_logs.pack(fill="both", expand="True", pady=5, padx=20)
 
 pogu_ramis = tk.Frame(root, bg="#dbffd3")
 pogu_ramis.pack(pady=10)

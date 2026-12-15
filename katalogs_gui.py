@@ -15,10 +15,10 @@ katalogs = [
 ]
 
 def atjaunot_sarakstu():
-    saraksta_logs.delete(0, tk.END)
+    saraksta_logs.delete(0, "END")
     for ieraksts in katalogs:
         teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
-        saraksta_logs.insert(tk.END, teksts)
+        saraksta_logs.insert("END", teksts)
 
 def pievienot_ierakstu(ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejums, ievade_statuss):
     n = ievade_nosaukums.get()
@@ -35,11 +35,11 @@ def pievienot_ierakstu(ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejum
         "statuss": s
     })
 
-    ievade_nosaukums.delete(0, tk.END)
+    ievade_nosaukums.delete(0, "END")
     tips_var.set("Filma")
-    ievade_zanrs.delete(0, tk.END)
-    ievade_vertejums.delete(0, tk.END)
-    ievade_statuss.delete(0, tk.END)
+    ievade_zanrs.delete(0, "END")
+    ievade_vertejums.delete(0, "END")
+    ievade_statuss.delete(0, "END")
     atjaunot_sarakstu()
 
 def filma_parada(selected_option):

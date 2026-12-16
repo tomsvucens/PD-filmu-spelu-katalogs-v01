@@ -40,12 +40,10 @@ virsraksts = tk.Label(
 virsraksts.pack(fill=tk.X) # fill=tk.X izstiepj pa visu loga platumu
 
 def create_window():
-    def destroy_window():
-        window.destroy()
 
     def pievienot_ierakstu():
+        window.destroy()
         n = ievade_nosaukums.get()
-        print(tips_var_var)
         t = tips_var_var.get()
         z = ievade_zanrs.get()
         v = int(ievade_vertejums.get())
@@ -131,7 +129,6 @@ def create_window():
         dropdown_font = ("Arial", 12),
     ).grid(row=4, column=2, sticky="w", padx=8, pady=10)
 
-    # pievienot = partial(pievienot_ierakstu, ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejums, ievade_statuss)
     ctk.CTkButton(
         window, 
         text = "Pievienot", 

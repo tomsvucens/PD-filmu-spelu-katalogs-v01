@@ -20,28 +20,6 @@ def atjaunot_sarakstu():
         teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
         saraksta_logs.insert("END", teksts)
 
-def pievienot_ierakstu(ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejums, ievade_statuss):
-    n = ievade_nosaukums.get()
-    t = tips_var.get()
-    z = ievade_zanrs.get()
-    v = int(ievade_vertejums.get())
-    s = ievade_statuss.get()
-
-    katalogs.append({
-        "nosaukums": n,
-        "tips": t,
-        "zanrs": z,
-        "vertejums": v,
-        "statuss": s
-    })
-
-    ievade_nosaukums.delete(0, "END")
-    tips_var.set("Filma")
-    ievade_zanrs.delete(0, "END")
-    ievade_vertejums.delete(0, "END")
-    ievade_statuss.delete(0, "END")
-    atjaunot_sarakstu()
-
 def filma_parada(selected_option):
     print(selected_option)
 
@@ -65,6 +43,29 @@ def create_window():
     def destroy_window():
         window.destroy()
 
+    def pievienot_ierakstu():
+        n = ievade_nosaukums.get()
+        print(tips_var_var)
+        t = tips_var_var.get()
+        z = ievade_zanrs.get()
+        v = int(ievade_vertejums.get())
+        s = ievade_statuss_var.get()
+
+        katalogs.append({
+            "nosaukums": n,
+            "tips": t,
+            "zanrs": z,
+            "vertejums": v,
+            "statuss": s
+        })
+
+        ievade_nosaukums.delete(0, tk.END)
+        tips_var_var.set("Filma")
+        ievade_zanrs.delete(0, tk.END)
+        ievade_vertejums.delete(0, tk.END)
+        ievade_statuss_var.set("Pabeigts")
+        atjaunot_sarakstu()
+
     window = tk.Toplevel(root)
     window.geometry("500x400")
     window.configure(bg="#6075a4") # Fona krāsa HEX formātā
@@ -87,10 +88,10 @@ def create_window():
     ievade_nosaukums.grid(row=0, column=2, sticky="w", padx=8, pady=10)
 
     tk.Label(ievades_ramis, text="Tips (Filma/Spēle):", bg="#6075a4", font=("Arial", 12)).grid(row=1, column=0, sticky="w", padx=8, pady=10)
-    tips_var = ctk.StringVar(value="Filma")   # Noklusējuma vērtība
+    tips_var_var = ctk.StringVar(value="Filma")   # Noklusējuma vērtība
     tips_var = ctk.CTkOptionMenu(
         ievades_ramis, 
-        variable = tips_var, 
+        variable=tips_var_var,
         values = ["Filma", "Spēle"],
         fg_color = "#013374",
         dropdown_hover_color = "#013374",
@@ -113,10 +114,10 @@ def create_window():
     ievade_vertejums.grid(row=3, column=2, sticky="w", padx=8, pady=10)
 
     tk.Label(ievades_ramis, text="Statuss (Pabeigts/Plānots):", bg="#6075a4", font=("Arial", 12)).grid(row=4, column=0, sticky="w", padx=8, pady=10)
-    ievade_statuss = ctk.StringVar(value="Pabeigts")   # Noklusējuma vērtība
+    ievade_statuss_var = ctk.StringVar(value="Pabeigts")   # Noklusējuma vērtība
     ievade_statuss = ctk.CTkOptionMenu(
         ievades_ramis, 
-        variable = ievade_statuss, 
+        variable =  ievade_statuss_var, 
         values = ["Pabeigts", "Plānots"],
         fg_color = "#013374",
         dropdown_hover_color = "#013374",
@@ -130,11 +131,11 @@ def create_window():
         dropdown_font = ("Arial", 12),
     ).grid(row=4, column=2, sticky="w", padx=8, pady=10)
 
-    pievienot = partial(pievienot_ierakstu, ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejums, ievade_statuss)
+    # pievienot = partial(pievienot_ierakstu, ievade_nosaukums, tips_var, ievade_zanrs, ievade_vertejums, ievade_statuss)
     ctk.CTkButton(
         window, 
         text = "Pievienot", 
-        command = pievienot and destroy_window,
+        command = pievienot_ierakstu,
         fg_color = "#051f5c",
         hover_color = "#12407d",
         border_color = "#bababa",
@@ -154,8 +155,8 @@ ctk.CTkLabel(ramis, text="Mans katalogs", font=("Arial", 16, "bold"), text_color
 
 
 tk.Label(ramis, text="Sakārtot pēc:", bg="#6075a4", font=("Arial", 12)).grid(row=0, column=1, sticky="w", padx=8, pady=10)
-tips_var = ctk.StringVar(value="Vērtējuma")
-tips_var = ctk.CTkOptionMenu(
+sakartot_var = ctk.StringVar(value="Vērtējuma")
+sakartot_var = ctk.CTkOptionMenu(
     ramis,
     values = ["Vērtējuma", "Alfabēta"],
     fg_color = "#013374",

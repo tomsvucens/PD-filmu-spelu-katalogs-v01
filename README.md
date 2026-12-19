@@ -15,7 +15,7 @@ Vienkārša Python programma filmu un datorspēļu pierakstīšanai.
 TODO: pievieno īsu lietotāja ceļvedi.
 
 ## MI rīku izmantošana
-TODO: norādi, kam izmantoji MI rīkus projekta gaitā.
+Mākslīgais intelekts programmatūras izstrādē netika pielietots. (⌐■_■)
 
 ## Licence
 Apache License 2.0. Jo tā dod iespēju citiem interesentiem izmantot kodu, atsaucoties uz orģinālu un aprakstot izmaniņas.

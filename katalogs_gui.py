@@ -39,6 +39,14 @@ virsraksts = tk.Label(
 )
 virsraksts.pack(fill=tk.X) # fill=tk.X izstiepj pa visu loga platumu
 
+def sakartot_vertibas(sakartot):
+    if sakartot == "Vērtējuma":
+        katalogs.sort(key=lambda x: x["vertejums"], reverse=True)
+        atjaunot_sarakstu()
+    elif sakartot == "Alfabēta":
+        katalogs.sort(key=lambda x: x["nosaukums"])
+        atjaunot_sarakstu()
+
 def create_window():
 
     def pievienot_ierakstu():
@@ -87,7 +95,7 @@ def create_window():
 
     tk.Label(ievades_ramis, text="Tips (Filma/Spēle):", bg="#6075a4", font=("Arial", 12)).grid(row=1, column=0, sticky="w", padx=8, pady=10)
     tips_var_var = ctk.StringVar(value="Filma")   # Noklusējuma vērtība
-    tips_var = ctk.CTkOptionMenu(
+    ctk.CTkOptionMenu(
         ievades_ramis, 
         variable=tips_var_var,
         values = ["Filma", "Spēle"],
@@ -113,7 +121,7 @@ def create_window():
 
     tk.Label(ievades_ramis, text="Statuss (Pabeigts/Plānots):", bg="#6075a4", font=("Arial", 12)).grid(row=4, column=0, sticky="w", padx=8, pady=10)
     ievade_statuss_var = ctk.StringVar(value="Pabeigts")   # Noklusējuma vērtība
-    ievade_statuss = ctk.CTkOptionMenu(
+    ctk.CTkOptionMenu(
         ievades_ramis, 
         variable =  ievade_statuss_var, 
         values = ["Pabeigts", "Plānots"],
@@ -148,13 +156,14 @@ def create_window():
 ramis = tk.Frame(root, bg="#6075a4")
 ramis.pack(pady=10)
 
-ctk.CTkLabel(ramis, text="Mans katalogs", font=("Arial", 16, "bold"), text_color="white", pady=5).grid(row=0, column=0, pady=5, padx=15)
+ctk.CTkLabel(ramis, text="Mans katalogs", font=("Arial", 18, "bold"), text_color="white", pady=5).grid(row=0, column=0, padx=15)
 
 
-tk.Label(ramis, text="Sakārtot pēc:", bg="#6075a4", font=("Arial", 12)).grid(row=0, column=1, sticky="w", padx=8, pady=10)
-sakartot_var = ctk.StringVar(value="Vērtējuma")
-sakartot_var = ctk.CTkOptionMenu(
+ctk.CTkLabel(ramis, text="Sakārtot pēc:", font=("Arial", 14), text_color="white").grid(row=0, column=1, sticky="w", padx=8)
+sakartot = ctk.StringVar(value="Vērtējuma")
+ctk.CTkOptionMenu(
     ramis,
+    variable = sakartot,
     values = ["Vērtējuma", "Alfabēta"],
     fg_color = "#013374",
     dropdown_hover_color = "#013374",
@@ -166,6 +175,7 @@ sakartot_var = ctk.CTkOptionMenu(
     dropdown_text_color = "white",
     font = ("Arial", 13, "bold"),
     dropdown_font = ("Arial", 12),
+    command = sakartot_vertibas,
 ).grid(row=0, column=2, sticky="w", padx=8, pady=10)
 
 saraksta_logs = CTkListbox(

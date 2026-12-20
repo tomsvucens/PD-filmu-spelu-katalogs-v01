@@ -16,7 +16,12 @@ katalogs = [
 
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, "END")
+    tikai_planoti = sakartot.get()
+
     for ieraksts in katalogs:
+        #if tikai_planoti and ieraksts["statuss"] != "Plānots":
+        #    continue
+
         teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
         saraksta_logs.insert("END", teksts)
 
@@ -50,12 +55,19 @@ def sakartot_vertibas(sakartot):
 def create_window():
 
     def pievienot_ierakstu():
-        n = ievade_nosaukums.get()
-        t = tips_var_var.get()
-        z = ievade_zanrs.get()
-        v = int(ievade_vertejums.get())
-        s = ievade_statuss_var.get()
-
+        try:
+            n = ievade_nosaukums.get()
+            t = tips_var_var.get()
+            z = ievade_zanrs.get()
+            v = int(ievade_vertejums.get())
+            if not(0 <= v <= 10):
+                messagebox.showerror("Kļūda", "Vērtējumam jābut 0-10 intervālā!")
+                return              
+            s = ievade_statuss_var.get()
+        except ValueError:
+            messagebox.showerror("Kļūda", "Nekorektas vērtības! (Tukšas un/vai nav skaitlis)")
+            return
+        
         katalogs.append({
             "nosaukums": n,
             "tips": t,
@@ -164,7 +176,7 @@ sakartot = ctk.StringVar(value="Vērtējuma")
 ctk.CTkOptionMenu(
     ramis,
     variable = sakartot,
-    values = ["Vērtējuma", "Alfabēta"],
+    values = ["Vērtējuma", "Alfabēta", "Pabeigts", "Plānots"],
     fg_color = "#013374",
     dropdown_hover_color = "#013374",
     button_hover_color = "#12407d",

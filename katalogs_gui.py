@@ -50,7 +50,6 @@ def sakartot_vertibas(sakartot):
 def create_window():
 
     def pievienot_ierakstu():
-        window.destroy()
         n = ievade_nosaukums.get()
         t = tips_var_var.get()
         z = ievade_zanrs.get()
@@ -70,6 +69,7 @@ def create_window():
         ievade_zanrs.delete(0, tk.END)
         ievade_vertejums.delete(0, tk.END)
         ievade_statuss_var.set("Pabeigts")
+        window.destroy()
         atjaunot_sarakstu()
 
     window = tk.Toplevel(root)

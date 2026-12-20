@@ -16,11 +16,21 @@ katalogs = [
 
 def atjaunot_sarakstu():
     saraksta_logs.delete(0, "END")
-    tikai_planoti = sakartot.get()
+    if sakartot.get() == "Plānots":
+        tikai_planoti = True
+    else:
+        tikai_planoti = False
+
+    if sakartot.get() == "Pabeigts":
+        tikai_pabeigti = True
+    else:
+        tikai_pabeigti = False
 
     for ieraksts in katalogs:
-        #if tikai_planoti and ieraksts["statuss"] != "Plānots":
-        #    continue
+        if tikai_planoti and ieraksts['statuss'] != "Plānots":
+            continue
+        elif tikai_pabeigti and ieraksts['statuss'] != "Pabeigts":
+            continue
 
         teksts = f"{ieraksts['nosaukums']} ({ieraksts['tips']}) - {ieraksts['vertejums']}/10"
         saraksta_logs.insert("END", teksts)
@@ -50,6 +60,8 @@ def sakartot_vertibas(sakartot):
         atjaunot_sarakstu()
     elif sakartot == "Alfabēta":
         katalogs.sort(key=lambda x: x["nosaukums"])
+        atjaunot_sarakstu()
+    else:
         atjaunot_sarakstu()
 
 def create_window():

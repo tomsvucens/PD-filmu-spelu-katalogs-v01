@@ -11,7 +11,7 @@ katalogs = [
     {"nosaukums": "The Witcher 3", "tips": "Spēle", "zanrs": "RPG", "vertejums": 10, "statuss": "Pabeigts"},
     {"nosaukums": "Dune: Part Two", "tips": "Filma", "zanrs": "Sci-Fi", "vertejums": 0, "statuss": "Plānots"},
     {"nosaukums": "Minecraft", "tips": "Spēle", "zanrs": "Sandbox", "vertejums": 8, "statuss": "Pabeigts"},
-    {"nosaukums": "Good Will Hunitng", "tips": "Filma", "zanrs": "Drama", "vertejums": 10, "statuss": "Pabeigts"}
+    {"nosaukums": "Good Will Hunting", "tips": "Filma", "zanrs": "Drāma", "vertejums": 10, "statuss": "Pabeigts"}
 ]
 
 def atjaunot_sarakstu():
@@ -37,7 +37,7 @@ def atjaunot_sarakstu():
 
 root = tk.Tk()
 root.title("Filmu un spēļu katalogs v0.3")
-root.geometry("800x900")
+root.geometry("800x450")
 root.configure(bg="#6075a4") # Fona krāsa HEX formātā
 root.resizable(False, False)   # Neļauj mainīt loga izmēru
 
@@ -74,7 +74,14 @@ def filma_parada(selected_option):
             break
     izveleta_nosaukums.set(value = nosaukums)
 
-    
+    for ieraksts in katalogs:
+        if ieraksts["nosaukums"] == nosaukums:
+            n = katalogs.index(ieraksts)
+
+    izveleta_tips.set(value = katalogs[n]["tips"])
+    izveleta_zanrs.set(value = katalogs[n]["zanrs"])
+    izveleta_vertejums.set(value = f"{katalogs[n]["vertejums"]} / 10")
+    izveleta_statuss.set(value = katalogs[n]["statuss"])
 
 def create_window():
     def pievienot_ierakstu():
@@ -188,11 +195,11 @@ def create_window():
         width = 170
     ).pack(pady=15)
 
-main_menu = tk.Frame(root, bg="#6075a4", pady=10)
-main_menu.pack()
+main_menu = tk.Frame(root, bg="#6075a4", pady=20, padx=20)
+main_menu.pack(anchor="center", fill="both")
 
 main = tk.Frame(main_menu, bg="#6075a4")
-main.grid(column=0, row=0)
+main.grid(column=0, row=0, sticky="nw")
 
 header = tk.Frame(main, bg="#6075a4")
 header.grid(row=0)
@@ -255,18 +262,34 @@ ctk.CTkButton(
 ).grid(row=1, pady=15)
 
 info = tk.Frame(main_menu, bg="#6075a4")
-info.grid(column=1, row=0)
+info.grid(column=1, row=0, stick="ne", pady=10, padx=20)
 
 info_header = tk.Frame(info, bg="#6075a4")
-info_header.grid(row=0)
+info_header.grid(row=0, sticky="w")
 
 info_main = tk.Frame(info, bg="#6075a4")
-info_main.grid(row=1)
+info_main.grid(row=1, pady=30, sticky="w")
 
-ctk.CTkLabel(info_header, text="Atlasītais ieraksts", font=("Arial", 18, "bold"), text_color="white").grid(row=0, column=0, padx=50)
-
+ctk.CTkLabel(info_header, text="Atlasītais ieraksts", font=("Arial", 16), text_color="white").grid(row=0, column=0, sticky="w", padx=20)
 izveleta_nosaukums = ctk.StringVar(value="")
-ctk.CTkLabel(info_header, textvariable=izveleta_nosaukums, font=("Arial", 18, "bold"), text_color="white").grid(row=1, column=0, padx=50)
+ctk.CTkLabel(info_header, textvariable=izveleta_nosaukums, font=("Arial", 20, "bold"), text_color="white").grid(row=1, column=0, sticky="w", padx=20)
+
+
+ctk.CTkLabel(info_main, text="Tips:", font=("Arial", 16), text_color="white").grid(row=0, column=0, sticky="w", padx=20)
+izveleta_tips = ctk.StringVar(value="")
+ctk.CTkLabel(info_main, textvariable=izveleta_tips, font=("Arial", 18, "bold"), text_color="white").grid(row=0, column=1, sticky="e", padx=30)
+
+ctk.CTkLabel(info_main, text="Žanrs:", font=("Arial", 16), text_color="white").grid(row=1, column=0, sticky="w", padx=20)
+izveleta_zanrs = ctk.StringVar(value="")
+ctk.CTkLabel(info_main, textvariable=izveleta_zanrs, font=("Arial", 18, "bold"), text_color="white").grid(row=1, column=1, sticky="e", padx=30)
+
+ctk.CTkLabel(info_main, text="Vērtējums:", font=("Arial", 16), text_color="white").grid(row=2, column=0, sticky="w", padx=20)
+izveleta_vertejums = ctk.StringVar(value="")
+ctk.CTkLabel(info_main, textvariable=izveleta_vertejums, font=("Arial", 18, "bold"), text_color="white").grid(row=2, column=1, sticky="e", padx=30)
+
+ctk.CTkLabel(info_main, text="Statuss:", font=("Arial", 16), text_color="white").grid(row=3, column=0, sticky="w", padx=20)
+izveleta_statuss = ctk.StringVar(value="")
+ctk.CTkLabel(info_main, textvariable=izveleta_statuss, font=("Arial", 18, "bold"), text_color="white").grid(row=3, column=1, sticky="e", padx=30)
 
 atjaunot_sarakstu()
 root.mainloop()

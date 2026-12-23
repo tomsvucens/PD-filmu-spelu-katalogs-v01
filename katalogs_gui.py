@@ -78,6 +78,22 @@ def filma_parada(selected_option):
         if ieraksts["nosaukums"] == nosaukums:
             n = katalogs.index(ieraksts)
 
+    if katalogs[n]["statuss"] == "Pabeigts":
+        izveleta_statuss_txt.configure(text_color = "green")
+    elif katalogs[n]["statuss"] == "Plānots":
+        izveleta_statuss_txt.configure(text_color = "red")
+
+    if katalogs[n]["vertejums"] < 3:
+        izveleta_vertejums_txt.configure(text_color = "red")
+    elif 3 <= katalogs[n]["vertejums"] < 5:
+        izveleta_vertejums_txt.configure(text_color = "orange")
+    elif 5 <= katalogs[n]["vertejums"] < 8:
+        izveleta_vertejums_txt.configure(text_color = "yellow")
+    elif 8 <= katalogs[n]["vertejums"] < 10:
+        izveleta_vertejums_txt.configure(text_color = "green")
+    elif katalogs[n]["vertejums"] == 10:
+        izveleta_vertejums_txt.configure(text_color = "blue")
+
     izveleta_tips.set(value = katalogs[n]["tips"])
     izveleta_zanrs.set(value = katalogs[n]["zanrs"])
     izveleta_vertejums.set(value = f"{katalogs[n]["vertejums"]} / 10")
@@ -285,11 +301,13 @@ ctk.CTkLabel(info_main, textvariable=izveleta_zanrs, font=("Arial", 18, "bold"),
 
 ctk.CTkLabel(info_main, text="Vērtējums:", font=("Arial", 16), text_color="white").grid(row=2, column=0, sticky="w", padx=20)
 izveleta_vertejums = ctk.StringVar(value="")
-ctk.CTkLabel(info_main, textvariable=izveleta_vertejums, font=("Arial", 18, "bold"), text_color="white").grid(row=2, column=1, sticky="e", padx=30)
+izveleta_vertejums_txt = ctk.CTkLabel(info_main, textvariable=izveleta_vertejums, font=("Arial", 18, "bold"), text_color="white")
+izveleta_vertejums_txt.grid(row=2, column=1, sticky="e", padx=30)
 
 ctk.CTkLabel(info_main, text="Statuss:", font=("Arial", 16), text_color="white").grid(row=3, column=0, sticky="w", padx=20)
 izveleta_statuss = ctk.StringVar(value="")
-ctk.CTkLabel(info_main, textvariable=izveleta_statuss, font=("Arial", 18, "bold"), text_color="white").grid(row=3, column=1, sticky="e", padx=30)
+izveleta_statuss_txt = ctk.CTkLabel(info_main, textvariable=izveleta_statuss, font=("Arial", 18, "bold"), text_color="white")
+izveleta_statuss_txt.grid(row=3, column=1, sticky="e", padx=30)
 
 atjaunot_sarakstu()
 root.mainloop()
